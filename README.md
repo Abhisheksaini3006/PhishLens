@@ -74,3 +74,16 @@ POST a form field named `url` with an HTTP or HTTPS address of up to 1,000 chara
 Use synthetic examples. Full URLs, including query strings and fragments, are stored in the database. Remove tokens and personal information before scanning. Keep `.env` private.
 
 The Compose setup binds to localhost. The scan endpoint accepts anonymous submissions and the reviewer pages use a shared HTTP Basic account. Before exposing the service beyond localhost, configure HTTPS, individual accounts, request limits and a retention policy.
+
+
+## Synthetic scoring benchmark
+
+Run from the project root with JDK 17 to see how the rules behave on illustrative, manually labeled examples.
+
+```bash
+mkdir -p target/benchmark
+javac -d target/benchmark src/main/java/com/phishlens/URLAnalyzer.java scripts/Benchmark.java
+java -cp target/benchmark Benchmark
+```
+
+The counts show true positives, true negatives, false positives and false negatives on these examples only. They cannot establish real-world accuracy. Use an independently labeled dataset for a meaningful evaluation.
